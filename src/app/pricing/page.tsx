@@ -5,13 +5,12 @@ import {
   ArrowRight,
   Check,
   MessageSquare,
-  Minus,
   PhoneCall,
 } from "lucide-react";
 import {
-  monthlyPlans,
   payAsYouGoRateCard,
   pricingFaqs,
+  pricingPackagesList,
 } from "@/data/pricing-content";
 import { siteConfig } from "@/lib/config";
 import { PricingFaqAccordion } from "@/components/pricing/PricingFaqAccordion";
@@ -20,7 +19,7 @@ import { Reveal } from "@/components/Reveal";
 export const metadata: Metadata = {
   title: "Pricing",
   description:
-    "Explore Qlenta AI calling pricing: transparent monthly plans starting at ₹1,800/month and Pay As You Go per-minute rate card in INR.",
+    "Explore Qlenta AI calling pricing: Startee, Pro, Premium, and Startee Yearly plans starting at ₹1,500 for 1 month plus our Pay As You Go per-minute rate card in INR.",
 };
 
 export default function PricingPage() {
@@ -66,9 +65,8 @@ export default function PricingPage() {
               </h1>
 
               <p className="max-w-2xl text-base sm:text-lg leading-relaxed text-[#475569]">
-                AI voice calling with real-minute billing. Explore monthly
-                commitment plans with bonus credits and the Pay As You Go rate
-                card.
+                AI voice calling with real-minute wallet billing. Explore our
+                commitment plans and the Pay As You Go rate card.
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -133,136 +131,96 @@ export default function PricingPage() {
         </div>
       </section>
 
-      {/* Monthly Plans Section */}
+      {/* Plans Section */}
       <section id="plans" className="scroll-mt-20 bg-white py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="mx-auto max-w-3xl text-center">
               <p className="text-xs font-bold uppercase tracking-widest text-[#2563EB]">
-                Monthly Plans
+                Wallet &amp; Commitment Plans
               </p>
               <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#0B1B6F] sm:text-4xl">
                 Choose a starting point.
               </h2>
               <p className="mt-3 text-sm sm:text-base text-[#475569]">
-                All prices in ₹ INR. GST applicable at checkout.
+                All prices in ₹ INR. Usage is deducted from your plan wallet at
+                the Rate Card rates below. GST applicable at checkout.
               </p>
             </div>
           </Reveal>
 
-          <div className="mt-12 grid gap-7 lg:grid-cols-3 items-stretch">
-            {monthlyPlans.map((plan, idx) => (
-              <Reveal key={plan.id} delayMs={idx * 70}>
+          <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-4 items-stretch pt-3">
+            {pricingPackagesList.map((plan, idx) => (
+              <Reveal key={plan.id} delayMs={idx * 60}>
                 <article
-                  className={`relative flex h-full flex-col justify-between rounded-3xl p-7 sm:p-8 transition ${
+                  className={`relative flex h-full flex-col justify-between rounded-3xl p-6 sm:p-7 transition ${
                     plan.popular
-                      ? "border-2 border-[#2563EB] bg-gradient-to-b from-[#EFF6FF]/60 to-white shadow-xl shadow-[#0B1B6F]/10"
-                      : "border border-[#E2E8F0] bg-white shadow-sm hover:border-[#2563EB]/30 hover:shadow-md"
+                      ? "border-2 border-[#F97316] bg-gradient-to-b from-[#EFF6FF]/40 to-white shadow-xl shadow-[#0B1B6F]/10"
+                      : "border border-[#E2E8F0] bg-white shadow-sm hover:border-[#2563EB]/35 hover:shadow-md"
                   }`}
                 >
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <h3 className="text-xl font-extrabold text-[#0B1B6F]">
-                        {plan.name}
-                      </h3>
-                      <span
-                        className={`rounded-full px-3 py-1 text-[11px] font-bold ${
-                          plan.popular
-                            ? "qlenta-gradient-bg text-white"
-                            : "bg-[#F8FAFC] border border-[#E2E8F0] text-[#475569]"
-                        }`}
-                      >
-                        {plan.badge}
-                      </span>
-                    </div>
+                  {plan.popular && (
+                    <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full qlenta-gradient-bg px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-white shadow-md">
+                      Most Popular
+                    </span>
+                  )}
 
-                    <p className="mt-2.5 text-sm text-[#475569] leading-relaxed">
+                  <div>
+                    <p className="text-xs font-extrabold uppercase tracking-wider text-[#F97316]">
+                      {plan.name}
+                    </p>
+                    <p className="mt-2 text-sm font-medium text-[#475569] leading-snug min-h-[40px]">
                       {plan.audience}
                     </p>
 
-                    <div className="mt-5 flex items-baseline gap-1.5 border-b border-[#E2E8F0] pb-5">
-                      <span className="text-3xl sm:text-4xl font-extrabold text-[#0B1B6F]">
-                        {plan.priceMonthly}
-                      </span>
-                      <span className="text-sm font-medium text-[#475569]">
-                        / month
-                      </span>
+                    <div className="mt-5">
+                      <p className="text-3xl sm:text-[2.25rem] font-extrabold tracking-tight text-[#0B1B6F]">
+                        {plan.price}
+                      </p>
+                      <p className="mt-1 text-sm font-semibold text-[#0B1B6F]">
+                        {plan.periodLabel}
+                      </p>
                     </div>
 
-                    {/* Summary Metrics */}
-                    <div className="mt-5 grid grid-cols-3 gap-2 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-center">
-                      <div>
-                        <p className="text-[10px] font-semibold uppercase tracking-wide text-[#475569]">
-                          Credits
-                        </p>
-                        <p className="mt-0.5 text-xs sm:text-sm font-bold text-[#0B1B6F]">
-                          {plan.prepaidCredits}
-                        </p>
-                      </div>
-                      <div className="border-x border-[#E2E8F0]">
-                        <p className="text-[10px] font-semibold uppercase tracking-wide text-[#475569]">
-                          AI Minutes
-                        </p>
-                        <p className="mt-0.5 text-xs sm:text-sm font-bold text-[#0B1B6F]">
-                          {plan.includedMinutes}
-                        </p>
-                      </div>
-                      <div>
-                        <p className="text-[10px] font-semibold uppercase tracking-wide text-[#475569]">
-                          Numbers
-                        </p>
-                        <p className="mt-0.5 text-xs sm:text-sm font-bold text-[#0B1B6F]">
-                          {plan.virtualNumbers}
-                        </p>
-                      </div>
+                    <div className="mt-3 space-y-1 border-b border-[#E2E8F0] pb-5">
+                      <p className="text-xs font-medium text-[#475569]">
+                        {plan.billingLine}
+                      </p>
+                      <p className="text-[11px] leading-relaxed text-slate-500">
+                        {plan.usageLine}
+                      </p>
                     </div>
 
-                    {/* Feature List */}
-                    <ul className="mt-6 space-y-3">
-                      {plan.features.map((feat) => (
-                        <li
-                          key={feat.label}
-                          className={`flex items-start gap-2.5 text-sm ${
-                            feat.included ? "text-slate-700" : "text-slate-400"
-                          }`}
-                        >
-                          {feat.included ? (
-                            <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#2563EB]" />
-                          ) : (
-                            <Minus className="mt-0.5 h-4 w-4 shrink-0 text-slate-300" />
-                          )}
-                          <span>{feat.label}</span>
-                        </li>
-                      ))}
-                    </ul>
+                    <div className="mt-5">
+                      <p className="text-xs font-bold text-[#0B1B6F] mb-3.5">
+                        What&apos;s included:
+                      </p>
+                      <ul className="space-y-2.5">
+                        {plan.features.map((feat) => (
+                          <li
+                            key={feat.label}
+                            className="flex items-start gap-2.5 text-sm text-slate-700"
+                          >
+                            <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#F97316]" />
+                            <span>{feat.label}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   </div>
 
-                  <div className="mt-7 pt-5 border-t border-[#E2E8F0] space-y-3">
-                    <p className="text-xs font-semibold text-[#475569]">
-                      {plan.overageRate}
-                    </p>
-
-                    {plan.ctaType === "register" ? (
-                      <a
-                        href={siteConfig.registerUrl}
-                        className={`flex w-full items-center justify-center gap-2 rounded-2xl px-6 py-3.5 text-sm font-semibold transition cursor-pointer ${
-                          plan.popular
-                            ? "qlenta-cta-gradient text-white shadow-lg shadow-[#2563EB]/20"
-                            : "border border-[#0B1B6F]/20 bg-[#F8FAFC] text-[#0B1B6F] hover:bg-[#0B1B6F] hover:text-white"
-                        }`}
-                      >
-                        {plan.ctaLabel}
-                        <ArrowRight className="h-4 w-4" />
-                      </a>
-                    ) : (
-                      <Link
-                        href="/contact"
-                        className="flex w-full items-center justify-center gap-2 rounded-2xl border border-[#0B1B6F]/20 bg-[#F8FAFC] px-6 py-3.5 text-sm font-semibold text-[#0B1B6F] transition hover:bg-[#0B1B6F] hover:text-white"
-                      >
-                        {plan.ctaLabel}
-                        <ArrowRight className="h-4 w-4" />
-                      </Link>
-                    )}
+                  <div className="mt-7 pt-4">
+                    <a
+                      href={siteConfig.registerUrl}
+                      className={`flex w-full items-center justify-center gap-2 rounded-2xl px-5 py-3.5 text-sm font-semibold transition cursor-pointer ${
+                        plan.popular
+                          ? "qlenta-cta-gradient text-white shadow-lg shadow-[#2563EB]/20"
+                          : "border border-[#E2E8F0] bg-[#F8FAFC] text-[#0B1B6F] hover:border-[#2563EB] hover:bg-[#0B1B6F] hover:text-white"
+                      }`}
+                    >
+                      {plan.ctaLabel}
+                      <ArrowRight className="h-4 w-4" />
+                    </a>
                   </div>
                 </article>
               </Reveal>
@@ -271,9 +229,9 @@ export default function PricingPage() {
 
           <Reveal delayMs={180}>
             <p className="mt-10 mx-auto max-w-3xl rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] px-6 py-4 text-center text-xs sm:text-sm text-[#475569]">
-              Included-minute estimates are shown at the standard ₹6/min rate.
-              Model rates differ; confirm how credits and overage apply to your
-              selected model before purchasing.
+              All wallet plans deduct usage according to the Pay As You Go Rate
+              Card below. Confirm voice model rates and GST applicability
+              before checkout.
             </p>
           </Reveal>
         </div>

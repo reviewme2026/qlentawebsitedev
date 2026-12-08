@@ -1,22 +1,18 @@
-export interface MonthlyPlanFeature {
+export interface PricingPackageFeature {
   label: string;
-  included: boolean;
 }
 
-export interface MonthlyPlan {
-  id: "starter" | "growth" | "scale";
+export interface PricingPackage {
+  id: "startee" | "startee-yearly" | "pro" | "premium";
   name: string;
-  badge: string;
   popular?: boolean;
   audience: string;
-  priceMonthly: string;
-  prepaidCredits: string;
-  includedMinutes: string;
-  virtualNumbers: string;
-  overageRate: string;
-  features: MonthlyPlanFeature[];
+  price: string;
+  periodLabel: string;
+  billingLine: string;
+  usageLine: string;
+  features: PricingPackageFeature[];
   ctaLabel: string;
-  ctaType: "register" | "contact";
 }
 
 export interface RateCardRow {
@@ -30,111 +26,127 @@ export interface PricingFaqItem {
   answer: string;
 }
 
-export const monthlyPlans: MonthlyPlan[] = [
+export const pricingPackagesList: PricingPackage[] = [
   {
-    id: "starter",
-    name: "Starter",
-    badge: "Monthly commitment",
-    audience: "Solopreneurs & small businesses testing AI calling",
-    priceMonthly: "₹1,800",
-    prepaidCredits: "₹2,000",
-    includedMinutes: "~333 min",
-    virtualNumbers: "1 included",
-    overageRate: "Overage: ₹6.00/min",
+    id: "startee",
+    name: "STARTEE",
+    audience: "Perfect for teams getting started",
+    price: "₹1,500",
+    periodLabel: "for 1 month",
+    billingLine: "Monthly plan · billed once",
+    usageLine: "Usage from wallet · AI ₹6 · Emotion ₹8 / Pro ₹7.50 · IVR ₹4 /min",
     features: [
-      { label: "AI Voice Agent (₹6/min)", included: true },
-      { label: "Basic Analytics", included: true },
-      { label: "Email Support", included: true },
-      { label: "1 Virtual Phone Number", included: true },
-      { label: "Cloned Voice not included", included: false },
-      { label: "Priority Support not included", included: false },
+      { label: "Wallet credit with the plan" },
+      { label: "AI Voice Agent @ ₹6.00/min" },
+      { label: "With Emotion @ ₹8.00/min · Pro @ ₹7.50/min" },
+      { label: "IVR @ ₹4.00/min · Web call @ ₹5.50/min" },
+      { label: "Virtual number rental @ ₹400/month" },
+      { label: "Call recording & summaries" },
+      { label: "Email support" },
     ],
     ctaLabel: "Get Started",
-    ctaType: "register",
   },
   {
-    id: "growth",
-    name: "Growth",
-    badge: "Most popular",
+    id: "startee-yearly",
+    name: "STARTEE YEARLY",
+    audience: "Best annual value for steady teams",
+    price: "₹10,000",
+    periodLabel: "for 1 year",
+    billingLine: "Yearly plan · 12 months · ~₹833/mo",
+    usageLine: "Same usage rates · deducted from wallet",
+    features: [
+      { label: "Everything in Startee" },
+      { label: "Full 1-year (12-month) commitment" },
+      { label: "Lowest effective monthly rate" },
+      { label: "Priority support" },
+    ],
+    ctaLabel: "Get Started",
+  },
+  {
+    id: "pro",
+    name: "PRO",
     popular: true,
-    audience: "Growing businesses & sales teams of 5–20 people",
-    priceMonthly: "₹5,000",
-    prepaidCredits: "₹6,000",
-    includedMinutes: "~1,000 min",
-    virtualNumbers: "2 included",
-    overageRate: "Overage: ₹5.50/min",
+    audience: "Best for growing calling teams",
+    price: "₹3,000",
+    periodLabel: "for 3 months",
+    billingLine: "Quarterly plan · wallet credit · billed once (+ GST)",
+    usageLine: "Same usage rates · deducted from wallet",
     features: [
-      { label: "AI Voice + Emotion Agent", included: true },
-      { label: "Advanced Analytics Dashboard", included: true },
-      { label: "All CRM Integrations", included: true },
-      { label: "Priority Email & WhatsApp Support", included: true },
-      { label: "2 Virtual Phone Numbers", included: true },
-      { label: "Cloned Voice Included", included: true },
+      { label: "Everything in Startee" },
+      { label: "₹3,000 wallet credit for 3 months" },
+      { label: "Voice broadcast campaigns" },
+      { label: "Priority onboarding help" },
     ],
     ctaLabel: "Get Started",
-    ctaType: "register",
   },
   {
-    id: "scale",
-    name: "Scale",
-    badge: "Monthly commitment",
-    audience: "Call centers & lead-gen teams with 100+ daily calls",
-    priceMonthly: "₹14,000",
-    prepaidCredits: "₹18,000",
-    includedMinutes: "~3,000 min",
-    virtualNumbers: "5 included",
-    overageRate: "Overage: ₹5.00/min",
+    id: "premium",
+    name: "PREMIUM",
+    audience: "For teams scaling call volume",
+    price: "₹6,000",
+    periodLabel: "for 6 months",
+    billingLine: "Half-yearly plan · billed once",
+    usageLine: "Same usage rates · deducted from wallet",
     features: [
-      { label: "All AI Voice Models (Pro + Emotion)", included: true },
-      { label: "Custom Voice Cloning", included: true },
-      { label: "Dedicated Account Manager", included: true },
-      { label: "Enterprise Security & SSO", included: true },
-      { label: "5 Virtual Phone Numbers", included: true },
-      { label: "Custom Integrations & Webhooks", included: true },
+      { label: "Everything in Pro" },
+      { label: "Full 6-month commitment" },
+      { label: "Shared workspaces" },
+      { label: "Priority support" },
     ],
-    ctaLabel: "Contact Sales",
-    ctaType: "contact",
+    ctaLabel: "Get Started",
   },
 ];
 
 export const payAsYouGoRateCard: RateCardRow[] = [
   { service: "AI Voice Agent", rate: "₹6.00 / min", category: "Standard AI" },
-  { service: "AI Voice — With Emotion", rate: "₹8.00 / min", category: "Expressive AI" },
+  {
+    service: "AI Voice — With Emotion",
+    rate: "₹8.00 / min",
+    category: "Expressive AI",
+  },
   { service: "AI Voice — Pro", rate: "₹7.50 / min", category: "Advanced AI" },
-  { service: "AI Voice — Lite", rate: "₹4.00 / min", category: "Lightweight AI" },
+  {
+    service: "AI Voice — Lite",
+    rate: "₹4.00 / min",
+    category: "Lightweight AI",
+  },
   { service: "Cloned Voice", rate: "₹7.00 / min", category: "Custom Voice" },
   { service: "IVR Calls", rate: "₹4.00 / min", category: "Routing" },
   { service: "Web Call", rate: "₹5.50 / min", category: "Browser Voice" },
   { service: "VoIP / Human Call", rate: "₹2.50 / min", category: "Telephony" },
   { service: "Voicemail Pickup", rate: "₹1.25 / call", category: "Detection" },
-  { service: "Virtual Number Rental", rate: "₹400 / month", category: "Numbering" },
+  {
+    service: "Virtual Number Rental",
+    rate: "₹400 / month",
+    category: "Numbering",
+  },
 ];
 
 export const pricingFaqs: PricingFaqItem[] = [
   {
     question: "How does Pay As You Go pricing work?",
     answer:
-      "On Pay As You Go, you are charged per minute of actual AI voice usage at ₹6/min for standard AI Voice. You only pay for what you use — no monthly commitment required.",
+      "On Pay As You Go, you are charged per minute of actual AI voice usage at ₹6.00/min for standard AI Voice. You only pay for what you use — no long-term commitment required.",
   },
   {
-    question: "What is included in each commitment tier?",
+    question: "How do wallet credits work across Startee, Pro, and Premium?",
     answer:
-      "Each tier includes prepaid calling credits and virtual phone numbers. Starter: ~333 min + 1 number. Growth: ~1,000 min + 2 numbers. Scale: ~3,000 min + 5 numbers. Unused credits roll over to the next month.",
+      "Each plan includes wallet billing for the selected commitment period — Startee (₹1,500 for 1 month), Pro (₹3,000 for 3 months), Premium (₹6,000 for 6 months), and Startee Yearly (₹10,000 for 1 year). Call usage and virtual number rentals are deducted from your wallet at the listed Rate Card rates.",
   },
   {
-    question: "What happens if I exceed my included minutes?",
+    question: "What per-minute rates apply to my calls?",
     answer:
-      "Usage beyond your plan minutes is charged at your plan's overage rate: Starter ₹6.00/min, Growth ₹5.50/min, Scale ₹5.00/min, with clear usage tracking.",
+      "Standard AI Voice Agent calls are billed at ₹6.00/min, AI Voice — Pro at ₹7.50/min, With Emotion at ₹8.00/min, AI Voice — Lite at ₹4.00/min, IVR at ₹4.00/min, Web calls at ₹5.50/min, and Virtual number rental at ₹400/month.",
   },
   {
-    question: "Can I switch plans later?",
+    question: "Can I switch or upgrade plans later?",
     answer:
-      "Yes, you can upgrade or downgrade at any time. Changes take effect at the start of your next billing cycle. Reach out to our support team for immediate upgrades.",
+      "Yes, you can upgrade at any time as your calling volume grows. Reach out to our team if you need help moving from Startee to Pro, Premium, or Startee Yearly.",
   },
   {
     question: "Can I cancel or request billing support?",
     answer:
-      "Yes, you can cancel anytime before your next cycle or reach out to our team for billing assistance. Please review our Terms & Conditions for full billing and account terms.",
+      "Yes, you can reach out to our team for billing assistance anytime. Please review our Terms & Conditions for full billing and account terms.",
   },
   {
     question: "How quickly can a new account get started?",
